@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bana Aşık Mısın?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      background-image: url('https://i.ibb.co/zVPqrTxD/image.png');
+      background-size: 100px;
+      background-repeat: repeat;
+      background-position: center;
+      color: #b30059; /* pembe ton */
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(179, 0, 89, 0.3); /* hafif pembe, şeffaf */
+      z-index: 0;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(179, 0, 89, 0.4);
+      border: 2px solid #b30059;
+      max-width: 90vw;
+      width: 400px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(179, 0, 89, 0.3);
+    }
+
+    #yes {
+      background-color: #ff66b2;
+      color: white;
+      box-shadow: 0 0 15px #ff66b2;
+    }
+
+    #yes:hover {
+      background-color: #ff4da6;
+      box-shadow: 0 0 20px #ff4da6;
+    }
+
+    #no {
+      background-color: #cc668c;
+      color: white;
+      box-shadow: 0 0 10px #cc668c;
+    }
+
+    #no:hover {
+      background-color: #b35577;
+      box-shadow: 0 0 15px #b35577;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff66b2;
+      font-size: 26px;
+      filter: drop-shadow(0 0 2px #ff66b2);
+      animation: float 2s ease-in infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+
+    #cat {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      z-index: 3;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    #cat img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #ff66b2;
+    }
+
+    #cat h1 {
+      font-size: 38px;
+      color: #b30059;
+      margin-top: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    /* Responsive / Mobil */
+    @media (max-width: 480px) {
+      .container {
+        width: 90vw;
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+
+      button {
+        font-size: 18px;
+        padding: 10px 18px;
+        margin: 8px;
+      }
+
+      .heart {
+        font-size: 20px;
+      }
+
+      #cat img {
+        width: 200px;
+      }
+
+      #cat h1 {
+        font-size: 28px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h1>Bana aşık mısın?</h1>
+    <button id="yes">Evet</button>
+    <button id="no">Hayır</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div id="cat">
+    <img src="https://i.ibb.co/LdTdhK5P/image.png" alt="Kedi" />
+    <h1>BILIYODUM ASKIM</h1>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const hearts = document.getElementById('hearts');
+    const cat = document.getElementById('cat');
+    let noClicks = 0;
+
+    no.addEventListener('click', () => {
+      noClicks++;
+      no.style.transform = `scale(${1 - noClicks * 0.2})`;
+      yes.style.transform = `scale(${1 + noClicks * 0.2})`;
+
+      if (noClicks >= 3) {
+        window.open('https://youtu.be/naUqWQ-of6o?si=mgpZeX_vhifVmjJH', '_blank');
+      }
+    });
+
+    yes.addEventListener('click', () => {
+      for (let i = 0; i < 100; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = Math.random() * 100 + 'vh';
+        heart.innerText = '💖';
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+      setTimeout(() => {
+        cat.style.display = 'flex';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
+
